@@ -27,9 +27,6 @@ const properties =
 }
 
 
-
-
-
 function spawnParticle()
 {
     const scale = Math.round((Math.random() * (properties.size * 0.75))) + 1;
@@ -48,14 +45,35 @@ function spawnParticle()
         spawnY = properties.startingY;
     }
 
+    const distance = 250;
+
     particles.push({
-        x: spawnX,
-        y: spawnY,
+        x: spawnX + distance,
+        y: spawnY - distance,
         vx: ((Math.random() - 0.5) * properties.jitter_X),
         vy: 0,
         size: scale,
         color: properties.color
     });
+
+    particles.push({
+        x: spawnX - distance,
+        y: spawnY - distance,
+        vx: ((Math.random() - 0.5) * properties.jitter_X),
+        vy: 0,
+        size: scale,
+        color: "#33ff00ff"
+    });
+
+    particles.push({
+        x: spawnX,
+        y: spawnY + distance,
+        vx: ((Math.random() - 0.5) * properties.jitter_X),
+        vy: 0,
+        size: scale,
+        color: "#00c3ffff"
+    });
+    
 }
 
 
@@ -84,7 +102,7 @@ function worldTime() {
 //runs every 0.25 seconds
 function updateFPS()
 {
-    txt_FPS.textContent = `${(Math.round(1 / deltaTime * 10)) / 10}`
+    txt_FPS.textContent = `${(Math.round(1 / deltaTime * 10)) / 10} | ${particles.length}`
     setTimeout(() => updateFPS(), 250);
 }
 
