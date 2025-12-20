@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Instance</title>
+    <link rel="stylesheet" href="sandbox.css">
+</head>
+<body onload="load()">
+    <canvas id="particleCanvas"></canvas>
+    <!-- <video src="videos/backdrop.webm" autoplay loop muted playsinline></video> -->
+    <p id="FPS">60.0</p>
+    <div id="ScreenContainer"></div>
+    <div id="debug"><img src="images/mask.png" alt=""></div>
+
+    <div class="PANEL_Properties">
+        <h1>PARTICLE PROPERTIES</h1>
+        <div class="PROPERTY_Input">
+            <p>SIZE</p>
+            <input type="text" placeholder="ex: 3" class="INPUT_Wide">
+        </div>
+        <hr>
+        <div class="PROPERTY_Input">
+            <p>COLOR</p>
+            <input type="text" placeholder="ex: #101010" class="INPUT_Wide">
+        </div>
+        <hr>
+        <div class="PROPERTY_Input">
+            <p>JITTER</p>
+            <div class="Vector2D">
+                <p>[</p>
+                <input type="text" placeholder="0">
+                <p> ,</p>
+                <input type="text" placeholder="0">
+                <p>]</p>
+            </div>
+        </div>
+        <hr>
+        <div class="PROPERTY_Input">
+            <p>EMITTER</p>
+            <input type="checkbox" placeholder="ex: #101010" class="INPUT_Wide">
+        </div>
+        <hr>
+        <div class="PROPERTY_Input">
+            <p>LOCATION</p>
+            <div class="Vector2D">
+                <p>[</p>
+                <input type="text" placeholder="0">
+                <p> ,</p>
+                <input type="text" placeholder="0">
+                <p>]</p>
+            </div>
+        </div>
+        <hr>
+        <div class="PROPERTY_Input">
+            <p>3D EFFECT    </p>
+            <input type="checkbox" placeholder="ex: #101010" class="INPUT_Wide">
+        </div>
+    </div>
+</body>
+<script src="math.js"></script>
+<script src="particles.js"></script>
+</html>
